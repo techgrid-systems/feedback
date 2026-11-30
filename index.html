@@ -74,7 +74,7 @@
         </div>
     </header>
 
-    <!-- Hero Section with Inline Quick Filter / Search -->
+    <!-- Hero Section with Inline Quick Topic Match -->
     <section class="hero-skyline text-white border-b border-slate-800">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 text-center">
             <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3.5 py-1 text-xs font-semibold tracking-wide text-emerald-200 mb-4">
@@ -98,7 +98,7 @@
                     </svg>
                     <input type="text"
                            id="quick-topic-search"
-                           placeholder="Type a topic (e.g. Portal UI, Speed, Feature Request, Support)..."
+                           placeholder="Type a topic (e.g. Portal UI, Feature Request, Support, Bug)..."
                            class="w-full px-3 py-2.5 text-sm bg-transparent focus:outline-none text-slate-800 placeholder-slate-400">
                     <button type="button"
                             id="apply-topic-btn"
@@ -121,7 +121,7 @@
                     <div>
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Share Your Feedback</h2>
                         <p class="text-sm text-slate-500 mt-1">
-                            Sent securely via FormSubmit to <span class="font-medium text-slate-700">adam.ayliffe2018@gmail.com</span>.
+                            Sent via FormSubmit to <span class="font-medium text-slate-700">adam.ayliffe2018@gmail.com</span>.
                         </p>
                     </div>
                     <span class="inline-flex items-center self-start sm:self-center rounded-md bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-semibold text-sky-700">
@@ -131,7 +131,7 @@
 
                 <!-- Feedback Form -->
                 <form id="tgs-feedback-form"
-                      action="https://formsubmit.co/ajax/adam.ayliffe2018@gmail.com"
+                      action="https://formsubmit.co/adam.ayliffe2018@gmail.com"
                       method="POST"
                       class="mt-6 space-y-6">
 
@@ -139,6 +139,7 @@
                     <input type="hidden" name="_subject" value="New Feedback Submission — Techgrid Systems">
                     <input type="hidden" name="_template" value="table">
                     <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_url" id="form-page-url" value="">
                     <!-- Honeypot anti-spam field -->
                     <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
@@ -279,7 +280,7 @@
                     <!-- Submit Row -->
                     <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <p class="text-xs text-slate-500">
-                            Note: If this is your first time using FormSubmit on this address, check <span class="font-medium text-slate-700">adam.ayliffe2018@gmail.com</span> once to activate the form endpoint.
+                            First-time setup: click the FormSubmit activation link sent to <span class="font-medium text-slate-700">adam.ayliffe2018@gmail.com</span> (check Spam if needed).
                         </p>
                         <button type="submit"
                                 id="submit-feedback-btn"
@@ -321,6 +322,11 @@
             const categorySelect = document.getElementById('feedback-category');
             const topicSearch = document.getElementById('quick-topic-search');
             const applyTopicBtn = document.getElementById('apply-topic-btn');
+            const pageUrlInput = document.getElementById('form-page-url');
+
+            if (pageUrlInput) {
+                pageUrlInput.value = window.location.href;
+            }
 
             function updateCharCount() {
                 if (textarea && charCount) {
@@ -387,36 +393,37 @@
                         return;
                     }
 
+                    const ajaxUrl = 'https://formsubmit.co/ajax/adam.ayliffe2018@gmail.com';
                     const formData = new FormData(form);
-                    const payload = Object.fromEntries(formData.entries());
 
                     submitBtn.disabled = true;
                     const originalText = submitBtn.innerHTML;
                     submitBtn.textContent = 'Sending...';
 
                     try {
-                        const response = await fetch(form.action, {
+                        const response = await fetch(ajaxUrl, {
                             method: 'POST',
                             headers: {
-                                'Content-Type': 'application/json',
                                 'Accept': 'application/json'
                             },
-                            body: JSON.stringify(payload)
+                            body: formData
                         });
 
                         const data = await response.json().catch(() => ({}));
 
-                        if (response.ok && (data.success === 'true' || data.success === true || !data.message)) {
+                        if (response.ok && (data.success === 'true' || data.success === true)) {
                             showStatus('success', 'Thank you! Your feedback has been sent to Techgrid Systems.');
                             form.reset();
                             const defaultRating = document.getElementById('rating-4');
                             if (defaultRating) defaultRating.checked = true;
+                            if (pageUrlInput) pageUrlInput.value = window.location.href;
                             updateCharCount();
                         } else {
-                            showStatus('error', data.message || 'Could not send feedback right now. Please try again in a moment.');
+                            showStatus('error', data.message || `Submission failed (HTTP ${response.status}). Check adam.ayliffe2018@gmail.com (including Spam) to activate FormSubmit.`);
                         }
                     } catch (err) {
-                        showStatus('error', 'Network error while sending feedback. Please check your connection and try again.');
+                        form.submit();
+                        return;
                     } finally {
                         submitBtn.disabled = false;
                         submitBtn.innerHTML = originalText;
