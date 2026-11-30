@@ -1,339 +1,429 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-100">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Service Feedback Form | TechGrid Systems</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Feedback | Techgrid Systems</title>
+    <meta name="description" content="Share feedback, feature ideas, or service suggestions with Techgrid Systems.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        brand: {
-                            50: '#fef2f2',
-                            100: '#ffe4e4',
-                            600: '#990000',
-                            700: '#800000',
-                            800: '#660000',
-                            900: '#4d0000',
+                        tgs: {
+                            navy: '#0f172a',
+                            slate: '#1e293b',
+                            blue: '#0284c7',
+                            blueDark: '#0369a1',
+                            emerald: '#059669',
+                            emeraldDark: '#047857'
                         }
                     }
                 }
             }
-        }
+        };
     </script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        
-        :root {
-            --title-banner-bg: #8B0000;
-            --title-banner-hover: #660000;
+        .hero-skyline {
+            background-image:
+                linear-gradient(125deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(2, 132, 199, 0.45) 100%),
+                url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
         }
-
-        .header-banner {
-            background-color: var(--title-banner-bg);
-            border-top-left-radius: 1rem;
-            border-top-right-radius: 1rem;
-            border-bottom-right-radius: 2.5rem;
-        }
-
-        .rating-radio input[type="radio"]:checked + label {
-            background-color: var(--title-banner-bg);
+        .rating-pill:checked + label {
+            background-color: #0284c7;
             color: #ffffff;
-            border-color: var(--title-banner-bg);
-            box-shadow: 0 2px 4px rgba(139, 0, 0, 0.25);
-            font-weight: 600;
-        }
-
-        .rating-radio label:hover {
-            border-color: var(--title-banner-bg);
-            color: var(--title-banner-bg);
+            border-color: #0284c7;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
         }
     </style>
 </head>
-<body class="min-h-full bg-slate-100 text-slate-800 flex flex-col justify-between antialiased p-4 sm:p-6 lg:p-8">
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <div class="max-w-3xl w-full mx-auto bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
-        
-        <!-- Header Banner with Logo -->
-        <div class="header-banner p-6 sm:p-8 text-white flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
-                    Customer Service<br/>Feedback Form
-                </h1>
-            </div>
-            <div class="bg-[#8B0000] p-1.5 sm:p-2 rounded-xl shadow-inner border border-white/20 self-end sm:self-auto flex items-center justify-center min-w-[120px] overflow-hidden">
-                <img src="https://techgrid-systems.github.io/techgrid-systems-logo/tgs.jpg" 
-                     alt="TechGrid Systems Logo" 
-                     class="h-10 sm:h-12 w-auto object-contain rounded bg-[#8B0000]"
-                     onerror="this.onerror=null; this.src='https://placehold.co/140x50/8B0000/FFFFFF?text=TECHGRID';">
+    <!-- Sticky Top Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="https://www.techgrid-systems.org.uk" class="flex items-center gap-3 shrink-0 group">
+                <img src="https://icons.techgrid-systems.org.uk/tgs-helpdesk.png"
+                     alt="Techgrid Systems"
+                     onerror="this.style.display='none';"
+                     class="h-9 w-auto object-contain">
+                <div class="leading-tight">
+                    <span class="block text-base font-bold tracking-tight text-slate-900 group-hover:text-sky-600 transition">
+                        Techgrid Systems
+                    </span>
+                    <span class="block text-[11px] font-medium uppercase tracking-wider text-emerald-700">
+                        Feedback &amp; Experience Hub
+                    </span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="https://www.techgrid-systems.org.uk" class="hover:text-sky-600 transition">Home</a>
+                <a href="https://guides.techgrid-systems.org.uk" class="hover:text-sky-600 transition">Support Guides</a>
+                <a href="https://status.techgrid-systems.org.uk" class="hover:text-sky-600 transition">Service Status</a>
+                <a href="#feedback-form-section" class="text-sky-600 font-semibold">Send Feedback</a>
+            </nav>
+
+            <a href="#feedback-form-section"
+               class="inline-flex items-center justify-center rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 shadow-sm transition shrink-0">
+                Leave Feedback
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section with Inline Quick Filter / Search -->
+    <section class="hero-skyline text-white border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 text-center">
+            <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3.5 py-1 text-xs font-semibold tracking-wide text-emerald-200 mb-4">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                Techgrid Systems Client &amp; User Feedback
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+                Help Shape <span class="text-sky-400">Techgrid Systems</span>
+            </h1>
+            <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-slate-200 leading-relaxed">
+                Tell us how our portals, support guides, infrastructure services, or workflows are working for you. Every submission goes straight to our team for review.
+            </p>
+
+            <!-- Inline Topic Quick-Select / Keyword Filter -->
+            <div class="mt-7 max-w-xl mx-auto">
+                <label for="quick-topic-search" class="sr-only">Filter feedback topics</label>
+                <div class="relative flex items-center bg-white rounded-xl shadow-lg overflow-hidden p-1 text-slate-800">
+                    <svg class="w-4 h-4 text-slate-400 ml-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+                    </svg>
+                    <input type="text"
+                           id="quick-topic-search"
+                           placeholder="Type a topic (e.g. Portal UI, Speed, Feature Request, Support)..."
+                           class="w-full px-3 py-2.5 text-sm bg-transparent focus:outline-none text-slate-800 placeholder-slate-400">
+                    <button type="button"
+                            id="apply-topic-btn"
+                            class="rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 transition shrink-0 cursor-pointer">
+                        Match Topic
+                    </button>
+                </div>
             </div>
         </div>
+    </section>
 
-        <form id="feedbackForm" action="https://formsubmit.co/adamryanayliffe@gmail.com" method="POST" class="p-6 sm:p-8 space-y-6">
-            <!-- Hidden FormSubmit Configurations -->
-            <input type="hidden" name="_subject" id="hiddenSubject" value="Customer Service Feedback Submission">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_honey" style="display:none">
-            
-            <!-- Metadata Diagnostic Fields -->
-            <input type="hidden" name="Client OS" id="metaOS">
-            <input type="hidden" name="Client Browser" id="metaBrowser">
-            <input type="hidden" name="Submitted At" id="metaTimestamp">
+    <!-- Main Feedback Form Container -->
+    <main id="feedback-form-section" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <!-- Top Accent Bar -->
+            <div class="h-1.5 w-full bg-gradient-to-r from-sky-600 via-emerald-500 to-sky-600"></div>
 
-            <!-- Name Input -->
-            <div>
-                <label for="sender_name" class="block text-sm font-semibold text-slate-700 mb-1.5">Name <span class="text-rose-600">*</span></label>
-                <input type="text" id="sender_name" name="Name" required placeholder="Enter your full name"
-                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-700/30 focus:border-brand-700 transition">
-            </div>
-
-            <!-- Phone & Email Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                <div>
-                    <label for="sender_phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Phone</label>
-                    <input type="tel" id="sender_phone" name="Phone Number" placeholder="(555) 000-0000"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-700/30 focus:border-brand-700 transition">
-                </div>
-                <div>
-                    <label for="sender_email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address <span class="text-rose-600">*</span></label>
-                    <input type="email" id="sender_email" name="email" required placeholder="name@example.com"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-700/30 focus:border-brand-700 transition">
-                </div>
-            </div>
-
-            <!-- Instructions -->
-            <div class="pt-2 border-t border-slate-200">
-                <p class="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
-                    Please rate each question on a scale of 1 to 5, with <strong>5 being the highest (excellent)</strong> and <strong>1 being the lowest (poor)</strong>.
-                </p>
-            </div>
-
-            <!-- QUESTION 1 -->
-            <div class="space-y-2 pt-1">
-                <p class="text-sm font-semibold text-slate-800">How satisfied are you with the support you received? <span class="text-rose-600">*</span></p>
-                <div class="flex items-center gap-2 sm:gap-4">
-                    <div class="rating-radio inline-flex items-center gap-2">
-                        <input type="radio" id="q1_5" name="1. Support Satisfaction" value="5" class="sr-only" required>
-                        <label for="q1_5" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">5</label>
-
-                        <input type="radio" id="q1_4" name="1. Support Satisfaction" value="4" class="sr-only">
-                        <label for="q1_4" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">4</label>
-
-                        <input type="radio" id="q1_3" name="1. Support Satisfaction" value="3" class="sr-only">
-                        <label for="q1_3" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">3</label>
-
-                        <input type="radio" id="q1_2" name="1. Support Satisfaction" value="2" class="sr-only">
-                        <label for="q1_2" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">2</label>
-
-                        <input type="radio" id="q1_1" name="1. Support Satisfaction" value="1" class="sr-only">
-                        <label for="q1_1" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">1</label>
+            <div class="p-6 sm:p-10">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-6 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Share Your Feedback</h2>
+                        <p class="text-sm text-slate-500 mt-1">
+                            Sent securely via FormSubmit to <span class="font-medium text-slate-700">adam.ayliffe2018@gmail.com</span>.
+                        </p>
                     </div>
+                    <span class="inline-flex items-center self-start sm:self-center rounded-md bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-semibold text-sky-700">
+                        Takes ~1 minute
+                    </span>
                 </div>
-            </div>
 
-            <!-- QUESTION 2 -->
-            <div class="space-y-2 pt-1">
-                <p class="text-sm font-semibold text-slate-800">How would you rate the promptness of our response? <span class="text-rose-600">*</span></p>
-                <div class="flex items-center gap-2 sm:gap-4">
-                    <div class="rating-radio inline-flex items-center gap-2">
-                        <input type="radio" id="q2_5" name="2. Response Promptness" value="5" class="sr-only" required>
-                        <label for="q2_5" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">5</label>
+                <!-- Feedback Form -->
+                <form id="tgs-feedback-form"
+                      action="https://formsubmit.co/ajax/adam.ayliffe2018@gmail.com"
+                      method="POST"
+                      class="mt-6 space-y-6">
 
-                        <input type="radio" id="q2_4" name="2. Response Promptness" value="4" class="sr-only">
-                        <label for="q2_4" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">4</label>
+                    <!-- FormSubmit Configuration Fields -->
+                    <input type="hidden" name="_subject" value="New Feedback Submission — Techgrid Systems">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <!-- Honeypot anti-spam field -->
+                    <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
-                        <input type="radio" id="q2_3" name="2. Response Promptness" value="3" class="sr-only">
-                        <label for="q2_3" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">3</label>
+                    <!-- Name & Email -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="full-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                                Your Name <span class="text-red-600">*</span>
+                            </label>
+                            <input type="text"
+                                   id="full-name"
+                                   name="name"
+                                   required
+                                   placeholder="Jane Doe"
+                                   class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition">
+                        </div>
 
-                        <input type="radio" id="q2_2" name="2. Response Promptness" value="2" class="sr-only">
-                        <label for="q2_2" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">2</label>
-
-                        <input type="radio" id="q2_1" name="2. Response Promptness" value="1" class="sr-only">
-                        <label for="q2_1" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">1</label>
+                        <div>
+                            <label for="email-address" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                                Email Address <span class="text-red-600">*</span>
+                            </label>
+                            <input type="email"
+                                   id="email-address"
+                                   name="email"
+                                   required
+                                   placeholder="jane@example.com"
+                                   class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition">
+                        </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- QUESTION 3 -->
-            <div class="space-y-2 pt-1">
-                <p class="text-sm font-semibold text-slate-800">How would you rate the professionalism of our team? <span class="text-rose-600">*</span></p>
-                <div class="flex items-center gap-2 sm:gap-4">
-                    <div class="rating-radio inline-flex items-center gap-2">
-                        <input type="radio" id="q3_5" name="3. Team Professionalism" value="5" class="sr-only" required>
-                        <label for="q3_5" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">5</label>
+                    <!-- Organisation & Feedback Category -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="organisation" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                                Company / Organisation
+                            </label>
+                            <input type="text"
+                                   id="organisation"
+                                   name="organisation"
+                                   placeholder="Optional"
+                                   class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition">
+                        </div>
 
-                        <input type="radio" id="q3_4" name="3. Team Professionalism" value="4" class="sr-only">
-                        <label for="q3_4" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">4</label>
-
-                        <input type="radio" id="q3_3" name="3. Team Professionalism" value="3" class="sr-only">
-                        <label for="q3_3" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">3</label>
-
-                        <input type="radio" id="q3_2" name="3. Team Professionalism" value="2" class="sr-only">
-                        <label for="q3_2" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">2</label>
-
-                        <input type="radio" id="q3_1" name="3. Team Professionalism" value="1" class="sr-only">
-                        <label for="q3_1" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">1</label>
+                        <div>
+                            <label for="feedback-category" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                                Feedback Category <span class="text-red-600">*</span>
+                            </label>
+                            <select id="feedback-category"
+                                    name="category"
+                                    required
+                                    class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition">
+                                <option value="General Feedback">General Feedback</option>
+                                <option value="Feature Request">Feature Request</option>
+                                <option value="Portal & User Experience">Portal &amp; User Experience</option>
+                                <option value="Service & Support Quality">Service &amp; Support Quality</option>
+                                <option value="Bug or Issue Report">Bug or Issue Report</option>
+                            </select>
+                        </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- QUESTION 4 -->
-            <div class="space-y-2 pt-1">
-                <p class="text-sm font-semibold text-slate-800">How would you rate our ability to meet your expectations? <span class="text-rose-600">*</span></p>
-                <div class="flex items-center gap-2 sm:gap-4">
-                    <div class="rating-radio inline-flex items-center gap-2">
-                        <input type="radio" id="q4_5" name="4. Meeting Expectations" value="5" class="sr-only" required>
-                        <label for="q4_5" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">5</label>
-
-                        <input type="radio" id="q4_4" name="4. Meeting Expectations" value="4" class="sr-only">
-                        <label for="q4_4" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">4</label>
-
-                        <input type="radio" id="q4_3" name="4. Meeting Expectations" value="3" class="sr-only">
-                        <label for="q4_3" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">3</label>
-
-                        <input type="radio" id="q4_2" name="4. Meeting Expectations" value="2" class="sr-only">
-                        <label for="q4_2" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">2</label>
-
-                        <input type="radio" id="q4_1" name="4. Meeting Expectations" value="1" class="sr-only">
-                        <label for="q4_1" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">1</label>
+                    <!-- Overall Experience Rating (1 - 5) -->
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">
+                            Overall Experience Rating <span class="text-red-600">*</span>
+                        </span>
+                        <div class="grid grid-cols-5 gap-2 sm:gap-3">
+                            <div>
+                                <input type="radio" id="rating-1" name="rating" value="1 - Poor" class="sr-only rating-pill">
+                                <label for="rating-1" class="flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-slate-50 py-2.5 px-2 text-xs sm:text-sm font-semibold text-slate-700 hover:border-sky-400 cursor-pointer transition">
+                                    <span>1</span>
+                                    <span class="text-[11px] font-normal opacity-80">Poor</span>
+                                </label>
+                            </div>
+                            <div>
+                                <input type="radio" id="rating-2" name="rating" value="2 - Fair" class="sr-only rating-pill">
+                                <label for="rating-2" class="flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-slate-50 py-2.5 px-2 text-xs sm:text-sm font-semibold text-slate-700 hover:border-sky-400 cursor-pointer transition">
+                                    <span>2</span>
+                                    <span class="text-[11px] font-normal opacity-80">Fair</span>
+                                </label>
+                            </div>
+                            <div>
+                                <input type="radio" id="rating-3" name="rating" value="3 - Good" class="sr-only rating-pill">
+                                <label for="rating-3" class="flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-slate-50 py-2.5 px-2 text-xs sm:text-sm font-semibold text-slate-700 hover:border-sky-400 cursor-pointer transition">
+                                    <span>3</span>
+                                    <span class="text-[11px] font-normal opacity-80">Good</span>
+                                </label>
+                            </div>
+                            <div>
+                                <input type="radio" id="rating-4" name="rating" value="4 - Very Good" class="sr-only rating-pill" checked>
+                                <label for="rating-4" class="flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-slate-50 py-2.5 px-2 text-xs sm:text-sm font-semibold text-slate-700 hover:border-sky-400 cursor-pointer transition">
+                                    <span>4</span>
+                                    <span class="text-[11px] font-normal opacity-80">Great</span>
+                                </label>
+                            </div>
+                            <div>
+                                <input type="radio" id="rating-5" name="rating" value="5 - Excellent" class="sr-only rating-pill">
+                                <label for="rating-5" class="flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-slate-50 py-2.5 px-2 text-xs sm:text-sm font-semibold text-slate-700 hover:border-sky-400 cursor-pointer transition">
+                                    <span>5</span>
+                                    <span class="text-[11px] font-normal opacity-80">Excellent</span>
+                                </label>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- QUESTION 5 -->
-            <div class="space-y-2 pt-1">
-                <p class="text-sm font-semibold text-slate-800">How would you rate your overall experience? <span class="text-rose-600">*</span></p>
-                <div class="flex items-center gap-2 sm:gap-4">
-                    <div class="rating-radio inline-flex items-center gap-2">
-                        <input type="radio" id="q5_5" name="5. Overall Experience" value="5" class="sr-only" required>
-                        <label for="q5_5" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">5</label>
-
-                        <input type="radio" id="q5_4" name="5. Overall Experience" value="4" class="sr-only">
-                        <label for="q5_4" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">4</label>
-
-                        <input type="radio" id="q5_3" name="5. Overall Experience" value="3" class="sr-only">
-                        <label for="q5_3" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">3</label>
-
-                        <input type="radio" id="q5_2" name="5. Overall Experience" value="2" class="sr-only">
-                        <label for="q5_2" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">2</label>
-
-                        <input type="radio" id="q5_1" name="5. Overall Experience" value="1" class="sr-only">
-                        <label for="q5_1" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-slate-50 flex items-center justify-center text-sm font-medium cursor-pointer transition">1</label>
+                    <!-- Feedback Message -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="feedback-message" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                                Your Feedback <span class="text-red-600">*</span>
+                            </label>
+                            <span id="char-count" class="text-xs text-slate-400">0 / 2000</span>
+                        </div>
+                        <textarea id="feedback-message"
+                                  name="message"
+                                  rows="5"
+                                  maxlength="2000"
+                                  required
+                                  placeholder="Share what worked well, what could be improved, or any features you'd love to see..."
+                                  class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition"></textarea>
                     </div>
-                </div>
+
+                    <!-- Follow-Up Permission -->
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox"
+                               id="allow-followup"
+                               name="follow_up_requested"
+                               value="Yes, please follow up with me"
+                               checked
+                               class="mt-0.5 h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500 cursor-pointer">
+                        <label for="allow-followup" class="text-xs sm:text-sm text-slate-600 cursor-pointer">
+                            You may contact me at my email address if you need additional details about this feedback.
+                        </label>
+                    </div>
+
+                    <!-- Status Banner (Success / Error) -->
+                    <div id="form-status" class="hidden rounded-xl p-4 text-sm font-medium border"></div>
+
+                    <!-- Submit Row -->
+                    <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <p class="text-xs text-slate-500">
+                            Note: If this is your first time using FormSubmit on this address, check <span class="font-medium text-slate-700">adam.ayliffe2018@gmail.com</span> once to activate the form endpoint.
+                        </p>
+                        <button type="submit"
+                                id="submit-feedback-btn"
+                                class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-sm font-semibold px-6 py-3 shadow-sm transition cursor-pointer shrink-0">
+                            <span>Submit Feedback</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
             </div>
+        </div>
+    </main>
 
-            <!-- Textarea for Additional Suggestions -->
-            <div class="pt-2">
-                <label for="additional_feedback" class="block text-sm font-semibold text-slate-800 mb-2">
-                    Do you have any additional feedback or suggestions to help us improve?
-                </label>
-                <textarea id="additional_feedback" name="Additional Feedback & Suggestions" rows="4" placeholder="Write your thoughts or suggestions here..."
-                    class="w-full p-3.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-700/30 focus:border-brand-700 transition resize-y"></textarea>
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2.5">
+                <span class="font-bold text-white">Techgrid Systems</span>
+                <span class="text-slate-500">&bull;</span>
+                <span class="text-slate-400">Reliable Infrastructure &amp; Portal Solutions</span>
             </div>
-
-            <!-- Feedback Alert Box -->
-            <div id="alertBox" class="hidden p-4 rounded-xl text-sm font-medium transition-all"></div>
-
-            <!-- Submission Row -->
-            <div class="pt-4 border-t border-slate-200 flex items-center justify-end">
-                <button type="submit" id="submitBtn" 
-                    class="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#8B0000] hover:bg-[#660000] text-white font-semibold text-sm shadow-lg shadow-brand-900/10 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
-                    <i data-lucide="send" class="w-4 h-4"></i>
-                    <span>Submit Feedback</span>
-                </button>
+            <div class="flex items-center gap-5 text-slate-400">
+                <a href="https://www.techgrid-systems.org.uk" class="hover:text-white transition">Website</a>
+                <a href="mailto:adam.ayliffe2018@gmail.com" class="hover:text-white transition">Contact</a>
+                <span>&copy; 2026 Techgrid Systems</span>
             </div>
-        </form>
-    </div>
+        </div>
+    </footer>
 
-    <!-- Script Logic -->
     <script>
-        lucide.createIcons();
+        (function () {
+            const form = document.getElementById('tgs-feedback-form');
+            const submitBtn = document.getElementById('submit-feedback-btn');
+            const statusBox = document.getElementById('form-status');
+            const textarea = document.getElementById('feedback-message');
+            const charCount = document.getElementById('char-count');
+            const categorySelect = document.getElementById('feedback-category');
+            const topicSearch = document.getElementById('quick-topic-search');
+            const applyTopicBtn = document.getElementById('apply-topic-btn');
 
-        // Detect Client Context
-        function initMeta() {
-            const ua = navigator.userAgent;
-            let os = "Unknown OS";
-            if (ua.indexOf("Win") != -1) os = "Windows";
-            if (ua.indexOf("Mac") != -1) os = "macOS";
-            if (ua.indexOf("Linux") != -1) os = "Linux";
-            if (ua.indexOf("Android") != -1) os = "Android";
-            if (ua.indexOf("like Mac") != -1) os = "iOS";
-
-            let browser = "Unknown Browser";
-            if (ua.indexOf("Chrome") != -1) browser = "Google Chrome";
-            else if (ua.indexOf("Safari") != -1) browser = "Apple Safari";
-            else if (ua.indexOf("Firefox") != -1) browser = "Mozilla Firefox";
-            else if (ua.indexOf("Edg") != -1) browser = "Microsoft Edge";
-
-            document.getElementById('metaOS').value = os;
-            document.getElementById('metaBrowser').value = browser;
-            document.getElementById('metaTimestamp').value = new Date().toLocaleString();
-        }
-
-        const form = document.getElementById('feedbackForm');
-        const alertBox = document.getElementById('alertBox');
-        const submitBtn = document.getElementById('submitBtn');
-
-        form.addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            // Set custom email subject line based on name
-            const nameVal = document.getElementById('sender_name').value.trim();
-            document.getElementById('hiddenSubject').value = `Customer Service Feedback - ${nameVal || 'Anonymous'}`;
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Submitting...`;
-            lucide.createIcons();
-            
-            alertBox.className = 'hidden';
-
-            const formData = new FormData(form);
-
-            try {
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'Accept': 'application/json' }
-                });
-
-                if (response.ok) {
-                    confetti({
-                        particleCount: 70,
-                        spread: 60,
-                        origin: { y: 0.7 }
-                    });
-
-                    alertBox.className = 'p-4 rounded-xl border border-emerald-500/30 bg-emerald-50 text-emerald-800 text-sm font-medium flex items-center gap-3';
-                    alertBox.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i> 
-                                          <div><strong>Thank you! Your feedback has been submitted.</strong></div>`;
-                    
-                    form.reset();
-                } else {
-                    throw new Error('FormSubmit rejection');
+            function updateCharCount() {
+                if (textarea && charCount) {
+                    charCount.textContent = `${textarea.value.length} / ${textarea.maxLength}`;
                 }
-            } catch (err) {
-                alertBox.className = 'p-4 rounded-xl border border-rose-500/30 bg-rose-50 text-rose-800 text-sm font-medium flex items-center gap-3';
-                alertBox.innerHTML = `<i data-lucide="alert-triangle" class="w-5 h-5 text-rose-600 flex-shrink-0"></i> 
-                                      <div><strong>Submission Error.</strong> Could not dispatch form. Please check your network connection and try again.</div>`;
-            } finally {
-                alertBox.classList.remove('hidden');
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i><span>Submit Feedback</span>`;
-                lucide.createIcons();
             }
-        });
 
-        initMeta();
+            if (textarea) {
+                textarea.addEventListener('input', updateCharCount);
+                updateCharCount();
+            }
+
+            function matchTopicToCategory() {
+                if (!topicSearch || !categorySelect) return;
+                const q = topicSearch.value.toLowerCase();
+                if (q.includes('bug') || q.includes('error') || q.includes('broken') || q.includes('issue')) {
+                    categorySelect.value = 'Bug or Issue Report';
+                } else if (q.includes('feature') || q.includes('idea') || q.includes('add') || q.includes('request')) {
+                    categorySelect.value = 'Feature Request';
+                } else if (q.includes('ui') || q.includes('design') || q.includes('portal') || q.includes('layout')) {
+                    categorySelect.value = 'Portal & User Experience';
+                } else if (q.includes('support') || q.includes('service') || q.includes('ticket')) {
+                    categorySelect.value = 'Service & Support Quality';
+                }
+                if (textarea && q.trim() !== '' && textarea.value.trim() === '') {
+                    textarea.focus();
+                }
+            }
+
+            if (applyTopicBtn) {
+                applyTopicBtn.addEventListener('click', matchTopicToCategory);
+            }
+            if (topicSearch) {
+                topicSearch.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        matchTopicToCategory();
+                    }
+                });
+            }
+
+            function showStatus(type, message) {
+                if (!statusBox) return;
+                statusBox.classList.remove(
+                    'hidden',
+                    'bg-emerald-50', 'border-emerald-300', 'text-emerald-800',
+                    'bg-red-50', 'border-red-300', 'text-red-800'
+                );
+                if (type === 'success') {
+                    statusBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+                } else {
+                    statusBox.classList.add('bg-red-50', 'border-red-300', 'text-red-800');
+                }
+                statusBox.textContent = message;
+                statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            if (form) {
+                form.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    const honeyInput = form.querySelector('input[name="_honey"]');
+                    if (honeyInput && honeyInput.value.trim() !== '') {
+                        return;
+                    }
+
+                    const formData = new FormData(form);
+                    const payload = Object.fromEntries(formData.entries());
+
+                    submitBtn.disabled = true;
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.textContent = 'Sending...';
+
+                    try {
+                        const response = await fetch(form.action, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify(payload)
+                        });
+
+                        const data = await response.json().catch(() => ({}));
+
+                        if (response.ok && (data.success === 'true' || data.success === true || !data.message)) {
+                            showStatus('success', 'Thank you! Your feedback has been sent to Techgrid Systems.');
+                            form.reset();
+                            const defaultRating = document.getElementById('rating-4');
+                            if (defaultRating) defaultRating.checked = true;
+                            updateCharCount();
+                        } else {
+                            showStatus('error', data.message || 'Could not send feedback right now. Please try again in a moment.');
+                        }
+                    } catch (err) {
+                        showStatus('error', 'Network error while sending feedback. Please check your connection and try again.');
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    }
+                });
+            }
+        })();
     </script>
 </body>
 </html>
